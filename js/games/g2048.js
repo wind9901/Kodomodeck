@@ -334,26 +334,18 @@ export function mount(root, { t, sfx, fx, store }) {
     if (e.target.closest('button') || overlayOpen()) return;
     start = { x: e.clientX, y: e.clientY, id: e.pointerId };
   }
-  function onMoveP(e) {
-    if (!start || e.pointerId !== start.id) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    const lim = (v) => Math.max(-10, Math.min(10, v * 0.15));
-    boardEl.style.translate = Math.abs(dx) > Math.abs(dy) ? `${lim(dx)}px 0` : `0 ${lim(dy)}px`;
-  }
   function onUp(e) {
     if (!start || e.pointerId !== start.id) return;
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     start = null;
-    boardEl.style.translate = '';
     const ax = Math.abs(dx), ay = Math.abs(dy);
     if (Math.max(ax, ay) < 24) return;
     move(ax > ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
   }
-  function onCancel() { start = null; boardEl.style.translate = ''; }
+  function onCancel() { start = null; }
 
   wrap.addEventListener('click', onClick);
   wrap.addEventListener('pointerdown', onDown);
-  addEventListener('pointermove', onMoveP);
   addEventListener('pointerup', onUp);
   addEventListener('pointercancel', onCancel);
   addEventListener('keydown', onKey);
@@ -364,7 +356,6 @@ export function mount(root, { t, sfx, fx, store }) {
     destroy() {
       settle();
       clearTimeout(ovTimer);
-      removeEventListener('pointermove', onMoveP);
       removeEventListener('pointerup', onUp);
       removeEventListener('pointercancel', onCancel);
       removeEventListener('keydown', onKey);

@@ -233,7 +233,6 @@ button:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
   border-radius: calc(var(--gap) * 2.4);
   background: #ebc99c;
   box-shadow: 0 9px 0 #d3a571, 0 22px 40px rgba(74, 52, 36, .22);
-  transition: translate .15s ease-out;
 }
 .board.bump-left { animation: bumpL .22s; } .board.bump-right { animation: bumpR .22s; }
 .board.bump-up { animation: bumpU .22s; } .board.bump-down { animation: bumpD .22s; }

@@ -49,5 +49,9 @@ export const sfx = {
   undo() { tone(500, 0.12, 'triangle', 0.1, 0.6); },
   cheer() { seq([660, 880, 1100], 0.07, 'triangle', 0.12, 0.14); },
   win() { seq([523, 659, 784, 1046, 784, 1046], 0.11, 'triangle', 0.15, 0.22); },
+  chomp() { tone(180 + Math.random() * 60, 0.07, 'square', 0.05, 0.6); },
+  coin() { seq([988, 1319], 0.07, 'square', 0.06, 0.12); },
+  crack() { tone(120, 0.18, 'sawtooth', 0.06, 0.5); tone(900, 0.05, 'square', 0.04, 0.4, 0.02); },
+  bell() { tone(1568, 0.35, 'sine', 0.1, 1); tone(2093, 0.3, 'sine', 0.05, 1, 0.03); },
   lose() { seq([392, 330, 262], 0.16, 'triangle', 0.12, 0.25); },
 };

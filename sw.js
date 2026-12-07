@@ -1,9 +1,10 @@
 // Offline support: network-first (so updates show up), cache as fallback.
-const CACHE = 'kodomodeck-v1';
+const CACHE = 'kodomodeck-v2';
 const SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'js/app.js', 'js/i18n.js', 'js/sfx.js', 'js/fx.js', 'js/store.js',
   'js/games/registry.js', 'js/games/g2048.js',
+  'css/sushi.css', 'js/games/sushi.js', 'js/games/sushi-words.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
